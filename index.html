@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AURAA | Luxury Handcrafted Ethnic Wear</title>
+  <meta name="description" content="Luxury handcrafted ethnic wear — premium sarees, kurtis & jewelry with authentic handwoven silk.">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFCF9;
+      color: #2C2418;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .hero-title, .section-title, .product-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Custom Cursor - Desktop only */
+    .custom-cursor { width: 8px; height: 8px; background: #C9A87C; border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+    .cursor-follower { width: 40px; height: 40px; border: 1.5px solid rgba(201, 168, 124, 0.5); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transition: transform 0.2s ease, width 0.2s, height 0.2s; transform: translate(-50%, -50%); }
+    @media (max-width: 992px) { .custom-cursor, .cursor-follower { display: none; } }
+    
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #EFE6DD; }
+    ::-webkit-scrollbar-thumb { background: #C9A87C; border-radius: 10px; }
+
+    /* Navigation */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000; transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: transparent;
+    }
+    .navbar.scrolled { background: rgba(255, 252, 249, 0.96); backdrop-filter: blur(12px); padding: 0.9rem 6%; box-shadow: 0 4px 24px rgba(0,0,0,0.03); }
+    .logo { font-size: 2rem; font-weight: 600; color: #2C2418; text-decoration: none; }
+    .logo span { font-weight: 300; color: #C9A87C; }
+    .nav-links { display: flex; gap: 3rem; align-items: center; }
+    .nav-link { text-decoration: none; font-size: 1rem; font-weight: 500; color: #2C2418; position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px; background: #C9A87C; transition: width 0.3s; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-icons { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-icons i { font-size: 1.2rem; cursor: pointer; color: #2C2418; transition: color 0.2s; }
+    .nav-icons i:hover { color: #C9A87C; }
+    .cart-count { position: relative; }
+    .cart-count::after { content: '0'; position: absolute; top: -8px; right: -10px; background: #C9A87C; color: white; font-size: 0.65rem; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1001; }
+    .hamburger span { width: 26px; height: 2px; background: #2C2418; transition: 0.3s; }
+    .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Mobile Nav Smooth Opening */
+    @media (max-width: 768px) {
+      .navbar { padding: 1rem 5%; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; width: 75%; max-width: 320px;
+        height: 100vh; background: rgba(255, 252, 249, 0.98); backdrop-filter: blur(20px);
+        flex-direction: column; justify-content: center; gap: 2rem;
+        box-shadow: -8px 0 32px rgba(0,0,0,0.08); z-index: 999;
+        transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        padding: 2rem;
+      }
+      .nav-links.active { right: 0; }
+      .hamburger { display: flex; position: relative; z-index: 1002; }
+      .nav-links a { font-size: 1.4rem; }
+    }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 6%; gap: 3rem; background: linear-gradient(125deg, #FFFCF9 0%, #F9F3EC 100%); }
+    .hero-content { flex: 1; animation: fadeUp 1s ease-out; }
+    .hero-title { font-size: clamp(2.8rem, 8vw, 5.2rem); font-weight: 600; line-height: 1.08; margin-bottom: 1.2rem; }
+    .hero-title .accent { color: #C9A87C; font-style: italic; }
+    .hero-subtitle { font-size: 1rem; color: #6B5C4E; max-width: 480px; margin-bottom: 2rem; line-height: 1.65; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #2C2418; color: white; border: none; padding: 1rem 2.4rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 1.5px; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; }
+    .btn-primary:hover { background: #C9A87C; gap: 14px; }
+    .btn-outline { background: transparent; border: 1px solid #2C2418; color: #2C2418; padding: 0.9rem 2rem; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+    .btn-outline:hover { background: #2C2418; color: white; }
+    
+    /* Zoom In/Out Animation for All Images */
+    @keyframes gentleZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    img, .product-img, .category-card img, .hero-content img, .insta-item img {
+      transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      animation: gentleZoom 8s ease-in-out infinite;
+    }
+    img:hover, .product-img:hover, .category-card img:hover {
+      animation-play-state: paused;
+      transform: scale(1.08);
+    }
+    .category-card:nth-child(2) img { animation-delay: 1s; }
+    .category-card:nth-child(3) img { animation-delay: 2s; }
+    
+    /* Horizontal Trusted Brands Scroll */
+    .brands-scroll-section {
+      margin: 2rem 6% 3rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .brands-scroll-section h3 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .brands-scroll-section h3 span { color: #C9A87C; }
+    .brands-track {
+      display: flex;
+      gap: 2.5rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 0.5rem 0.2rem 1rem;
+      scrollbar-width: thin;
+      cursor: grab;
+    }
+    .brands-track::-webkit-scrollbar { height: 4px; }
+    .brands-track::-webkit-scrollbar-track { background: #EFE6DD; border-radius: 10px; }
+    .brands-track::-webkit-scrollbar-thumb { background: #C9A87C; border-radius: 10px; }
+    .brand-item {
+      flex: 0 0 auto;
+      background: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #2C2418;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      transition: all 0.3s;
+      white-space: nowrap;
+      border: 1px solid #EFE6DD;
+    }
+    .brand-item:hover { transform: translateY(-3px); border-color: #C9A87C; color: #C9A87C; }
+    
+    /* Filter Bar */
+    .filter-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+      padding: 1rem 0; border-bottom: 1px solid #EFE6DD;
+    }
+    .filter-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .filter-select, .sort-select {
+      padding: 0.6rem 1.2rem; border: 1px solid #E0D6CE; border-radius: 40px;
+      background: white; font-size: 0.8rem; cursor: pointer; outline: none;
+      transition: all 0.2s;
+    }
+    .filter-select:hover, .sort-select:hover { border-color: #C9A87C; }
+    
+    /* MASONRY PRODUCT GRID - Premium Dynamic Layout */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      grid-auto-rows: auto;
+    }
+    /* Featured product spans 2 columns */
+    .product-card.featured {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+    .product-card.featured .product-img {
+      width: 50%;
+      height: 380px;
+    }
+    .product-card.featured .product-info {
+      width: 50%;
+      padding: 1.8rem;
+    }
+    .product-card.featured .product-title {
+      font-size: 1.8rem;
+    }
+    @media (max-width: 992px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .product-card.featured { grid-column: span 2; flex-direction: column; }
+      .product-card.featured .product-img,
+      .product-card.featured .product-info { width: 100%; }
+    }
+    
+    .product-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02); position: relative;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 24px 36px -12px rgba(0,0,0,0.12); }
+    .product-img { width: 100%; height: 320px; object-fit: cover; }
+    
+    /* Quick View Overlay - Micro-interaction */
+    .quick-view-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(44, 36, 24, 0.85); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease; z-index: 10;
+      pointer-events: none;
+    }
+    .product-card:hover .quick-view-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .quick-view-btn {
+      background: white; color: #2C2418; border: none;
+      padding: 0.8rem 1.8rem; border-radius: 40px;
+      font-weight: 600; font-size: 0.8rem;
+      cursor: pointer; transition: all 0.2s;
+      transform: translateY(10px);
+      transition: transform 0.3s, background 0.2s;
+    }
+    .product-card:hover .quick-view-btn {
+      transform: translateY(0);
+    }
+    .quick-view-btn:hover {
+      background: #C9A87C; color: white;
+    }
+    
+    .wishlist-btn {
+      position: absolute; top: 15px; right: 15px; width: 42px; height: 42px;
+      background: white; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; z-index: 15; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .wishlist-btn:hover { transform: scale(1.1); background: #C9A87C; }
+    .wishlist-btn:hover i { color: white; }
+    
+    .badge {
+      position: absolute; left: 15px; top: 15px; color: white;
+      padding: 5px 14px; border-radius: 30px; font-size: 0.7rem;
+      font-weight: 600; z-index: 15; letter-spacing: 0.5px;
+    }
+    .badge.sale { background: #D4451E; }
+    .badge.new { background: #2E7D32; }
+    .badge.bestseller { background: #C9A87C; }
+    .badge.premium { background: #9B59B6; }
+    
+    .product-info { padding: 1.2rem 1rem 1.5rem; }
+    .product-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .product-price { font-size: 1.1rem; font-weight: 500; color: #C9A87C; margin: 0.5rem 0; }
+    .product-price del { font-size: 0.8rem; color: #B0A396; margin-left: 8px; }
+    .rating { color: #FFB800; font-size: 0.75rem; margin-bottom: 8px; letter-spacing: 2px; }
+    .platform-buttons { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .platform-btn { flex: 1; text-align: center; padding: 6px; border-radius: 30px; font-size: 0.7rem; font-weight: 500; text-decoration: none; transition: all 0.2s; }
+    .amazon { background: #FF9900; color: #111; }
+    .myntra { background: #E91E63; color: white; }
+    .share-btn { background: #2C2418; color: white; cursor: pointer; border: none; }
+
+    /* Stats & Categories */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 2.5rem 6%; background: white; gap: 1rem; border-top: 1px solid #EFE6DD; border-bottom: 1px solid #EFE6DD; }
+    .stat-item h4 { font-size: 1.8rem; font-weight: 600; color: #C9A87C; font-family: 'Cormorant Garamond', serif; }
+    .section { padding: 5rem 6%; }
+    .section-title { text-align: center; font-size: 3rem; font-weight: 500; margin-bottom: 3rem; }
+    .section-title span { color: #C9A87C; }
+    .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+    .category-card { position: relative; overflow: hidden; border-radius: 20px; cursor: pointer; }
+    .category-card img { width: 100%; height: 380px; object-fit: cover; }
+    .category-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent); z-index: 1; }
+    .category-card h3 { position: absolute; bottom: 28px; left: 28px; color: white; font-size: 2rem; font-weight: 500; z-index: 2; }
+
+    /* Instagram */
+    .instagram-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .insta-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; }
+    .insta-item img { width: 100%; height: 100%; object-fit: cover; }
+    .insta-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+    .insta-overlay i { color: white; font-size: 2rem; }
+
+    /* Testimonials */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .testimonial-card { background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.03); transition: all 0.3s; }
+    .testimonial-card i { font-size: 2rem; color: #C9A87C; opacity: 0.6; margin-bottom: 1rem; }
+    
+    /* Contact Form */
+    .contact-section { background: #F2EBE5; border-radius: 32px; margin: 0 6% 4rem; padding: 3rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 1rem; margin-bottom: 1rem; border: 1px solid #E0D6CE; border-radius: 16px; background: white; outline: none; transition: border 0.2s; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #C9A87C; }
+    .info-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #E0D6CE; }
+    .info-row i { width: 30px; color: #C9A87C; }
+    .badge-connected { background: #4CAF50; color: white; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; margin-left: 10px; }
+
+    /* Footer */
+    footer { background: #1E1915; color: #D4C9C0; padding: 3rem 6% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 2rem; }
+    .footer-col h4 { color: white; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: #D4C9C0; text-decoration: none; margin-bottom: 0.6rem; transition: color 0.2s; }
+    .footer-col a:hover { color: #C9A87C; }
+    .trust-badges { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+    .trust-badges span { font-size: 0.75rem; display: flex; align-items: center; gap: 6px; }
+
+    /* Toast & Mobile Bottom Nav */
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #2C2418; color: white; padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 0.85rem; z-index: 10000; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+    .mobile-nav{
+  display:none;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:white;
+  justify-content:space-around;
+  padding:0.8rem 1rem;
+  box-shadow:0 -2px 12px rgba(0,0,0,0.05);
+  z-index:10000;
+  border-top:1px solid #EFE6DD;
+  transition:transform .35s ease;
+  transform:translateY(0);
+}
+    .mobile-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.7rem; color: #6B5C4E; cursor: pointer; transition: color 0.2s; }
+    .mobile-nav-item.active { color: #C9A87C; }
+    
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; padding: 7rem 5% 3rem; gap: 2rem; }
+      .hero-subtitle { margin: 0 auto 2rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 3rem 4%; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .mobile-nav { display: flex; }
+      body { padding-bottom: 65px; }
+      .brands-scroll-section { margin: 1rem 4% 2rem; }
+      .brand-item { padding: 0.5rem 1.2rem; font-size: 0.8rem; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .contact-float{
+position:fixed;
+right:20px;
+bottom:120px;
+z-index:999;
+    
+    transition:.35s ease;
+}
+
+@media (min-width:769px){
+.contact-float{
+bottom:40px;
+}
+}
+
+.contact-main-btn{
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+background:#C9A87C;
+color:white;
+font-size:24px;
+cursor:pointer;
+box-shadow:0 8px 24px rgba(0,0,0,0.2);
+}
+
+.contact-options{
+position:absolute;
+bottom:80px;
+right:0;
+display:flex;
+flex-direction:column;
+gap:10px;
+opacity:0;
+visibility:hidden;
+transform:translateY(20px);
+transition:0.3s;
+}
+
+.contact-options.active{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+.contact-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px 18px;
+background:white;
+border-radius:40px;
+text-decoration:none;
+color:#2C2418;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+font-size:14px;
+font-weight:500;
+border:none;
+cursor:pointer;
+}
+
+.whatsapp{
+color:#25D366;
+}
+
+.call{
+color:#007AFF;
+}
+
+.popup-form{
+position:fixed;
+right:25px;
+bottom:180px;
+width:320px;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.15);
+display:none;
+z-index:10000;
+}
+
+.popup-form.active{
+display:block;
+}
+
+.popup-form h3{
+margin-bottom:15px;
+}
+
+.popup-form input,
+.popup-form textarea{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:12px;
+}
+
+.popup-form button{
+width:100%;
+padding:12px;
+border:none;
+background:#C9A87C;
+color:white;
+border-radius:12px;
+cursor:pointer;
+}
+  
+  
+  .contact-main-btn{
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(201,168,124,.6);}
+70%{box-shadow:0 0 0 18px rgba(201,168,124,0);}
+100%{box-shadow:0 0 0 0 rgba(201,168,124,0);}
+}
+  
+  
+  @media(max-width:768px){
+
+.popup-form{
+width:calc(100% - 30px);
+right:15px;
+left:15px;
+bottom:100px;
+}
+
+}
+  </style>
+</head>
+<body>
+
+<div class="custom-cursor"></div>
+<div class="cursor-follower"></div>
+
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo">AURAA<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" class="nav-link">Home</a><a href="#" class="nav-link">Shop</a>
+    <a href="#" class="nav-link">Collections</a><a href="#" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-icons">
+    <!-- <i class="far fa-search" id="searchIcon"></i>
+    <i class="far fa-heart" id="wishlistIcon"></i>
+    <i class="far fa-shopping-bag cart-count"></i>
+    -->
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Woven with<br><span class="accent">soul,</span> styled for<br>eternity.</h1>
+    <p class="hero-subtitle">Discover handcrafted luxury — where ancient weaves meet modern silhouettes. Authentic handloom, pure zari, timeless elegance.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showToast('Shop Women collection coming soon')">SHOP WOMEN <i class="fas fa-arrow-right"></i></button>
+      <button class="btn-outline" onclick="showToast('New arrivals launching next week')">NEW ARRIVALS</button>
+    </div>
+  </div>
+  <div class="hero-content">
+    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&auto=format" style="width:100%; border-radius:24px; box-shadow:0 20px 40px rgba(0,0,0,0.1);" alt="Luxury Saree">
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+  <div class="stat-item"><h4>50,000+</h4><p>Happy Customers</p></div>
+  <div class="stat-item"><h4>100%</h4><p>Handcrafted</p></div>
+  <div class="stat-item"><h4>Free</h4><p>Shipping</p></div>
+  <div class="stat-item"><h4>4.9★</h4><p>Reviews</p></div>
+</div>
+
+<!-- Horizontal Scrolling Trusted Brands -->
+<div class="brands-scroll-section">
+  <h3>Trusted by <span>Luxury Labels</span> & Beyond</h3>
+  <div class="brands-track" id="brandsTrack">
+    <div class="brand-item">Kanjilal Heritage</div><div class="brand-item">Raw Mango</div><div class="brand-item">Taneira</div>
+    <div class="brand-item">Fabindia</div><div class="brand-item">Suta Bombay</div><div class="brand-item">Aza Fashions</div>
+    <div class="brand-item">Pernia's Pop-Up</div><div class="brand-item">Jaypore</div><div class="brand-item">Nalli Silks</div>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="section" style="padding-top: 0;">
+  <h2 class="section-title">Explore by <span>Essence</span></h2>
+  <div class="category-grid">
+    <div class="category-card" onclick="filterByCategory('Sarees')"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&auto=format" alt="Sarees"><h3>Sarees</h3></div>
+    <div class="category-card" onclick="filterByCategory('Kurtis')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&auto=format" alt="Kurtis"><h3>Kurtis</h3></div>
+    <div class="category-card" onclick="filterByCategory('Jewelry')"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&auto=format" alt="Jewelry"><h3>Jewelry</h3></div>
+  </div>
+</section>
+
+<!-- Filter & Sort -->
+<div class="section" style="padding-top:0; padding-bottom:0;">
+  <div class="filter-bar">
+    <div class="filter-group">
+      <select class="filter-select" id="categoryFilter" onchange="filterProducts()"><option value="all">All Categories</option><option value="Sarees">Sarees</option><option value="Kurtis">Kurtis</option><option value="Jewelry">Jewelry</option></select>
+      <select class="filter-select" id="priceFilter" onchange="filterProducts()"><option value="all">All Prices</option><option value="under1000">Under ₹1,000</option><option value="1000to3000">₹1,000 - ₹3,000</option><option value="above3000">Above ₹3,000</option></select>
+    </div>
+    <select class="sort-select" id="sortFilter" onchange="sortProducts()"><option value="default">Sort by: Featured</option><option value="priceLow">Price: Low to High</option><option value="priceHigh">Price: High to Low</option><option value="rating">Best Rating</option></select>
+  </div>
+</div>
+
+<!-- Products Grid with Masonry Layout -->
+<section class="section" style="padding-top: 1rem;">
+  <h2 class="section-title">Timeless <span>Edit</span></h2>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- Instagram Section -->
+<section class="section"><h2 class="section-title">#AURAA<span>STYLE</span></h2><div class="instagram-grid"><div class="insta-item"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div><div class="insta-item"><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div><div class="insta-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div><div class="insta-item"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div><div class="insta-item"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div><div class="insta-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format" alt=""><div class="insta-overlay"><i class="fab fa-instagram"></i></div></div></div></section>
+
+<!-- Testimonials -->
+<section class="section"><h2 class="section-title">Whispers of <span>Delight</span></h2><div class="testimonial-grid"><div class="testimonial-card"><i class="fas fa-quote-left"></i><div class="rating">★★★★★</div><p>"The craftsmanship is beyond words. Auraa brings the soul of India to life."</p><div class="testimonial-author">— Ananya Sharma</div></div><div class="testimonial-card"><i class="fas fa-quote-left"></i><div class="rating">★★★★★</div><p>"Finally, a brand that honors tradition without compromising on modern fit."</p><div class="testimonial-author">— Meera Krishnamoorthy</div></div><div class="testimonial-card"><i class="fas fa-quote-left"></i><div class="rating">★★★★★</div><p>"Sustainable, luxurious, and deeply rooted. Auraa is redefining ethnic wear."</p><div class="testimonial-author">— Rohan Mehta</div></div></div></section>
+
+<!-- Contact -->
+<div class="contact-section" id="contact"><h2 style="font-size: 2rem; margin-bottom: 1rem; text-align: center;">Get in <span style="color:#C9A87C;">Touch</span></h2><div class="contact-grid"><form class="contact-form" id="contactForm"><input type="text" id="contactName" placeholder="Full Name" required><input type="email" id="contactEmail" placeholder="Email Address" required><input type="tel" id="contactPhone" placeholder="Phone Number"><textarea id="contactMessage" rows="4" placeholder="Your message / product enquiry..." required></textarea><button type="submit" class="btn-primary" style="width:100%;">Send Message <i class="fas fa-paper-plane"></i></button></form><div class="contact-info"><div class="info-row"><i class="fas fa-map-marker-alt"></i><span>Eden Richmond Park, Kolkata 700146</span></div><div class="info-row"><i class="fas fa-phone"></i><span>+91 98360 18111</span><span class="badge-connected">Connected</span></div><div class="info-row"><i class="fas fa-envelope"></i><span>hello@auraa.com</span><span class="badge-connected">Connected</span></div><div class="info-row"><i class="fas fa-clock"></i><span>Mon-Sat: 10AM - 7PM</span></div></div></div></div>
+
+<!-- Footer -->
+<footer><div class="footer-grid"><div class="footer-col"><h4>AURAA</h4><p style="margin-bottom:1rem;">Luxury handcrafted ethnic wear.</p><div class="trust-badges"><span>✓ Secure Payments</span><span>✓ Easy Returns</span><span>✓ Worldwide Shipping</span></div></div><div class="footer-col"><h4>Explore</h4><a href="#">New Arrivals</a><a href="#">Best Sellers</a><a href="#">Sarees</a><a href="#">Kurtis</a></div><div class="footer-col"><h4>Support</h4><a href="#">Size Guide</a><a href="#">Shipping & Returns</a><a href="#">FAQs</a><a href="#">Contact</a></div><div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div><div style="text-align:center; padding-top:2rem; border-top:1px solid rgba(212,201,192,0.2); font-size:0.8rem;">© 2026 AURAA — All rights reserved.</div></footer>
+
+<div class="mobile-nav"><div class="mobile-nav-item active"><i class="fas fa-home"></i><span>Home</span></div><div class="mobile-nav-item"><i class="fas fa-search"></i><span>Search</span></div><div class="mobile-nav-item"><i class="far fa-heart"></i><span>Wishlist</span></div><div class="mobile-nav-item"><i class="far fa-shopping-bag"></i><span>Cart</span></div><div class="mobile-nav-item"><i class="far fa-user"></i><span>Account</span></div></div>
+<div id="toast" class="toast"></div>
+
+  
+  
+  
+  <!-- Floating Contact Button -->
+<div class="contact-float">
+
+  <div class="contact-options" id="contactOptions">
+
+    <a href="tel:+919836018111" class="contact-item call">
+      <i class="fas fa-phone"></i>
+      <span>Call Now</span>
+    </a>
+
+    <a href="https://wa.me/919836018111" target="_blank" class="contact-item whatsapp">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+
+    <button class="contact-item form-btn" onclick="toggleContactForm()">
+      <i class="fas fa-envelope"></i>
+      <span>Enquiry</span>
+    </button>
+
+  </div>
+
+  <button class="contact-main-btn" onclick="toggleContactMenu()">
+    <i class="fas fa-comments"></i>
+  </button>
+
+</div>
+
+<!-- Popup Form -->
+<div class="popup-form" id="popupForm">
+  <h3>Quick Enquiry</h3>
+
+  <input type="text" placeholder="Your Name">
+  <input type="tel" placeholder="Phone Number">
+  <textarea placeholder="Message"></textarea>
+
+  <button>Send Enquiry</button>
+</div>
+  
+  
+<script>
+  const products = [
+    { id: 1, name: "Banarasi Silk Saree", category: "Sarees", price: 2499, originalPrice: 3999, rating: 5, image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&auto=format", badge: "sale", badgeType: "sale", amazon: "#", myntra: "#", featured: true },
+    { id: 2, name: "Embroidered Lehenga", category: "Sarees", price: 5899, originalPrice: 8499, rating: 4, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500&auto=format", badge: "new", badgeType: "new", amazon: "#", myntra: "#", featured: false },
+    { id: 3, name: "Silk Blend Kurti Set", category: "Kurtis", price: 1899, originalPrice: 2799, rating: 5, image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&auto=format", badge: "bestseller", badgeType: "bestseller", amazon: "#", myntra: "#", featured: false },
+    { id: 4, name: "Artisan Necklace Set", category: "Jewelry", price: 799, originalPrice: 1299, rating: 5, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&auto=format", badge: "sale", badgeType: "sale", amazon: "#", myntra: "#", featured: false },
+    { id: 5, name: "Handloom Cotton Saree", category: "Sarees", price: 1599, originalPrice: 2499, rating: 4, image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&auto=format", badge: "", badgeType: "", amazon: "#", myntra: "#", featured: false },
+    { id: 6, name: "Designer Party Kurti", category: "Kurtis", price: 2499, originalPrice: 3999, rating: 5, image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&auto=format", badge: "new", badgeType: "new", amazon: "#", myntra: "#", featured: false },
+    { id: 7, name: "Polki Jewelry Set", category: "Jewelry", price: 1899, originalPrice: 2999, rating: 5, image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500&auto=format", badge: "bestseller", badgeType: "bestseller", amazon: "#", myntra: "#", featured: false },
+    { id: 8, name: "Bridal Lehenga", category: "Sarees", price: 12999, originalPrice: 19999, rating: 5, image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500&auto=format&fit=crop", badge: "premium", badgeType: "premium", amazon: "#", myntra: "#", featured: false }
+  ];
+  let currentProducts = [...products];
+  let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+  function renderProducts() {
+    const grid = document.getElementById('productGrid');
+    if (!grid) return;
+    grid.innerHTML = currentProducts.map(p => {
+      const badgeClass = p.badgeType === 'sale' ? 'sale' : (p.badgeType === 'new' ? 'new' : (p.badgeType === 'bestseller' ? 'bestseller' : (p.badgeType === 'premium' ? 'premium' : '')));
+      const badgeText = p.badgeType === 'sale' ? `-${Math.round((1 - p.price/p.originalPrice)*100)}%` : (p.badgeType === 'new' ? 'NEW' : (p.badgeType === 'bestseller' ? 'BESTSELLER' : (p.badgeType === 'premium' ? 'PREMIUM' : '')));
+      return `
+      <div class="product-card ${p.featured ? 'featured' : ''}" data-id="${p.id}">
+        <div class="quick-view-overlay"><button class="quick-view-btn" onclick="showToast('Quick view for ${p.name}')">Quick View</button></div>
+        <div class="wishlist-btn" onclick="toggleWishlist(${p.id}, event)"><i class="${wishlist.includes(p.id) ? 'fas' : 'far'} fa-heart"></i></div>
+        ${badgeText ? `<span class="badge ${badgeClass}">${badgeText}</span>` : ''}
+        <img class="product-img" src="${p.image}" alt="${p.name}">
+        <div class="product-info"><div class="rating">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</div><h3 class="product-title">${p.name}</h3><div class="product-price">₹${p.price.toLocaleString()} <del>₹${p.originalPrice.toLocaleString()}</del></div><div class="platform-buttons"><a href="${p.amazon}" target="_blank" class="platform-btn amazon" onclick="showToast('Redirecting to Amazon')">🛍️ Amazon</a><a href="${p.myntra}" target="_blank" class="platform-btn myntra" onclick="showToast('Redirecting to Myntra')">✨ Myntra</a><button class="platform-btn share-btn" onclick="shareProduct('${p.name}', event)">📢 Share</button></div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function toggleWishlist(id, event) { event.stopPropagation(); if (wishlist.includes(id)) { wishlist = wishlist.filter(i => i !== id); showToast('Removed from wishlist'); } else { wishlist.push(id); showToast('Added to wishlist ❤️'); } localStorage.setItem('wishlist', JSON.stringify(wishlist)); renderProducts(); }
+  function shareProduct(name, event) { event.stopPropagation(); const shortUrl = `https://auraa.com/p/${name.toLowerCase().replace(/ /g, '-')}`; if (navigator.share) navigator.share({ title: 'AURAA', text: `Check out ${name}`, url: shortUrl }); else { navigator.clipboard.writeText(shortUrl); showToast(`Link copied: ${shortUrl}`); } }
+  function filterProducts() { const cat = document.getElementById('categoryFilter').value; const priceRange = document.getElementById('priceFilter').value; let filtered = [...products]; if (cat !== 'all') filtered = filtered.filter(p => p.category === cat); if (priceRange === 'under1000') filtered = filtered.filter(p => p.price < 1000); else if (priceRange === '1000to3000') filtered = filtered.filter(p => p.price >= 1000 && p.price <= 3000); else if (priceRange === 'above3000') filtered = filtered.filter(p => p.price > 3000); currentProducts = filtered; sortProducts(); }
+  function sortProducts() { const sortBy = document.getElementById('sortFilter').value; if (sortBy === 'priceLow') currentProducts.sort((a,b) => a.price - b.price); else if (sortBy === 'priceHigh') currentProducts.sort((a,b) => b.price - a.price); else if (sortBy === 'rating') currentProducts.sort((a,b) => b.rating - a.rating); else currentProducts.sort((a,b) => a.id - b.id); renderProducts(); }
+  function filterByCategory(cat) { document.getElementById('categoryFilter').value = cat; filterProducts(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }
+  function showToast(msg) { const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+  document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); showToast(`Thank you ${document.getElementById('contactName').value}! We'll respond within 24 hours.`); e.target.reset(); });
+  
+  // Smooth Mobile Nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger?.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+  window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); if (window.scrollY > 50 && navLinks.classList.contains('active')) { navLinks.classList.remove('active'); hamburger.classList.remove('active'); } });
+  
+  // Custom Cursor Desktop
+  if (window.innerWidth > 992) { const dot = document.querySelector('.custom-cursor'); const follower = document.querySelector('.cursor-follower'); document.addEventListener('mousemove', (e) => { dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px'; follower.style.left = e.clientX + 'px'; follower.style.top = e.clientY + 'px'; }); document.querySelectorAll('a, button, .product-card, .category-card').forEach(el => { el.addEventListener('mouseenter', () => { follower.style.width = '60px'; follower.style.height = '60px'; }); el.addEventListener('mouseleave', () => { follower.style.width = '40px'; follower.style.height = '40px'; }); }); }
+  
+  renderProducts();
+  
+  
+  
+  let lastScrollTop = 0;
+
+window.addEventListener('scroll', () => {
+
+const mobileNav = document.querySelector('.mobile-nav');
+const contactFloat = document.querySelector('.contact-float');
+
+const currentScroll =
+window.pageYOffset || document.documentElement.scrollTop;
+
+if(currentScroll > lastScrollTop && currentScroll > 100){
+
+if(mobileNav){
+mobileNav.style.transform = 'translateY(100%)';
+}
+
+if(contactFloat){
+contactFloat.style.transform = 'translateY(120px)';
+}
+
+}else{
+
+if(mobileNav){
+mobileNav.style.transform = 'translateY(0)';
+}
+
+if(contactFloat){
+contactFloat.style.transform = 'translateY(0)';
+}
+
+}
+
+lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+
+});
+  
+  function toggleContactMenu(){
+  document
+  .getElementById("contactOptions")
+  .classList.toggle("active");
+}
+
+function toggleContactForm(){
+  document
+  .getElementById("popupForm")
+  .classList.toggle("active");
+}
+  
+  document.addEventListener("click",(e)=>{
+
+const menu=document.getElementById("contactOptions");
+const form=document.getElementById("popupForm");
+
+if(!e.target.closest(".contact-float")){
+menu.classList.remove("active");
+}
+
+if(
+!e.target.closest(".popup-form") &&
+!e.target.closest(".form-btn")
+){
+form.classList.remove("active");
+}
+
+});
+</script>
+</body>
+</html>
